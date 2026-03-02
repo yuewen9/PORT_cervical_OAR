@@ -1,6 +1,6 @@
 # 宫颈癌术后盆腔放疗 OAR 科室规范草案
 
-生成时间: 2026-03-03 00:45:51.570801
+生成时间: 2026-03-03 07:22:37.353144
 
 ## 一、目的
 本文件用于宫颈癌术后盆腔放疗（以术后盆腔 IMRT/VMAT 为主）场景下 OAR 限制剂量、毒性终点和证据边界的整理，供科室 SOP 起草、计划审核与方法学写作使用。
@@ -11,7 +11,7 @@
 ## 三、核心原则
 1. 主表优先采用术后宫颈癌直接证据与协议限制。
 2. Bowel 必须按结构体系分开写：PC / bowel bag 与 SB/LB loops 不可互换。
-3. supportive reference 仅作补强，不直接等同于术后 IMRT/VMAT 主概率。
+3. 固定 2/3/5 年风险列只有在文献明确报告时才填写；其余统一写 NR。
 4. Rectum 当前公开的术后特异性事件概率不足，因此将 protocol constraint 与 supportive dose-response 分开呈现。
 
 ## 四、主约束摘要
@@ -23,7 +23,33 @@
 - Femoral heads | Hard | V30Gy <=15% | Plan compliance | Protocol constraint; clinical event rate not quantified in this project
 - Pelvic bone marrow | Key optimization | V40 / median dose V40<=37% or median dose<=34.2 Gy | Hematologic toxicity | 75% when V40>37% vs 40% when V40<=37%
 
-## 五、建议写入 SOP 的条款草案
+## 五、终极表格（固定2/3/5年列）
+- Peritoneal cavity / bowel bag | V40Gy <30% | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | RTOG 0418 Protocol
+  结构定义：Peritoneal cavity / bowel bag contour per RTOG 0418 rather than individual loops；毒性定义：RTOG 0418 protocol constraint for postoperative pelvic IMRT planning compliance；备注：Protocol constraint; NR as fixed 2/3/5-year event probability
+- Peritoneal cavity / bowel bag | PC V30 / V40 <900 cc / <750 cc | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | Chopra 2015
+  结构定义：Peritoneal cavity (PC) contour in postoperative cervical radiation；毒性定义：Comparative contouring study using actual event data and logistic threshold plots in postoperative cervical chemoradiation；备注：Late bowel toxicity grades I/II/III/IV/V: 35.9%/45.6%/11.7%/4.8%/1.9%; PC V30>=900 cc predicted acute >=G2; PC V40>=750 cc associated with late toxicity
+- Small bowel / large bowel loops | V15Gy SB / V15Gy LB <275 cc / <250 cc | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | Chopra 2014
+  结构定义：Separate small bowel and large bowel loops contoured 2 cm above target volume；毒性定义：Prospective postoperative cervical radiation study with CTCAE v3.0 bowel toxicity scoring；备注：>=G2 30.9%; >=G3 12.6%; restricting V15 SB and V15 LB below thresholds can reduce late >=G3 toxicity to <5%
+- Small bowel loops | Dmax / V40 ratio <=55.86 Gy / <28% | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | Chen 2014
+  结构定义：Small bowel loops contoured slice-by-slice; rectum, bladder and large bowel excluded；毒性定义：Postoperative IMRT study linking small bowel loop maximum dose and V40 ratio with chronic grade 1-2 GI complications；备注：G1 26%; G2 7%; G3 0%
+- Peritoneal cavity / bowel bag | Bowel bag V45Gy <195 cc | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | QUANTEC 2010 + Jadon 2019 + Yoder 2026
+  结构定义：Bowel bag / peritoneal cavity；毒性定义：Historical bowel bag threshold from QUANTEC-era literature and later reviews；备注：Association reported; acute G3 uncommon
+- Rectum | V30Gy <60% | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | RTOG 0418 Protocol
+  结构定义：Whole rectum contoured per postoperative pelvic IMRT protocol；毒性定义：RTOG 0418 protocol constraint used as the main postoperative planning anchor for rectal protection；备注：Primary planning anchor; direct postoperative rectum-specific dose-probability remains limited
+- Rectum | D2cc EQD2 >=73.5 Gy | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | Zhou 2016
+  结构定义：Reference rectal dose-response evidence, not limited to postoperative IMRT；毒性定义：Late severe rectal side effect probability from CT-based cervical brachytherapy dose-response model；备注：About 10% probability
+- Rectum | Rectum V55Gy Higher volume associated with risk | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: 29% | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | Ujaimi 2017
+  结构定义：Reference rectal dose-response evidence, mixed gynecologic brachytherapy setting；毒性定义：Intermediate rectal dose-volume parameter associated with Grade 2 or higher late rectal toxicity；备注：About 29% cumulative incidence
+- Rectum | Dose metric not specified Not applicable | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | Chun 2004
+  结构定义：Reference symptom-focused evidence after pelvic irradiation；毒性定义：Symptom-specific rectal bleeding rate after pelvic irradiation, useful for intervention-threshold context；备注：About 8.5%
+- Bladder | V45Gy <35% | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | RTOG 0418 Protocol + Tsuchida 2019
+  结构定义：Whole bladder per postoperative pelvic IMRT protocol；毒性定义：Late GU events in postoperative cervical IMRT cohort; symptom-level composition was not reported as a stable dose-response model；备注：>=G2 0%
+- Femoral heads | V30Gy <=15% | 2y G>=2: NR | 2y G>=3: NR | 3y G>=2: NR | 3y G>=3: NR | 5y G>=2: NR | 5y G>=3: NR | RTOG 0418 Protocol
+  结构定义：Bilateral femoral heads；毒性定义：Dose-volume planning safeguard；备注：Protocol constraint; clinical event rate not quantified in this project
+- Pelvic bone marrow | V40 / median dose V40<=37% or median dose<=34.2 Gy | 2y G>=2: NA | 2y G>=3: NA | 3y G>=2: NA | 3y G>=3: NA | 5y G>=2: NA | 5y G>=3: NA | Klopp 2013 HT
+  结构定义：Pelvic bone marrow composite relevant to concurrent cisplatin；毒性定义：Composite hematologic toxicity under CTCAE v3.0 in postoperative chemoradiation setting；备注：75% when V40>37% vs 40% when V40<=37%
+
+## 六、建议写入 SOP 的条款草案
 1. 若采用 PC / bowel bag 口径，优先满足 RTOG 0418 的 V40Gy <30%；可进一步以 PC V30<900 cc、PC V40<750 cc 作为优化阈值。
 2. 若采用 SB/LB loops 口径，可将 V15 SB<275 cc 与 V15 LB<250 cc 作为 severe late bowel toxicity 的 preferred threshold。
 3. 膀胱：优先满足 V45Gy <35%；晚期 GU >=G2 的术后锚点可引用 Tsuchida 2019，但不拆解成已验证的 V45-specific 亚终点概率。
@@ -31,17 +57,24 @@
 5. 股骨头：V30Gy <=15% 作为计划学硬约束。
 6. 骨髓：若同步顺铂，建议将 BM V40<=37% 或 BM 中位剂量 <=34.2 Gy 作为关键优化目标。
 
-## 六、结构与终点定义
+## 七、证据缺口表
+- Rectum | 缺口：缺少术后宫颈 PORT 场景下、器官特异、固定2/3/5年、与单一直肠DVH点稳定绑定的公开概率模型。 | 当前处理：主表保留 RTOG 0418 V30Gy <60% 作为协议锚点；支持性直肠 dose-response 单列附录。 | 说明：可写进SOP的，是安全主锚点，不是术后直肠器官特异NTCP。
+- Bladder | 缺口：缺少术后宫颈 PORT 场景下、膀胱特异、固定2/3/5年、与单一膀胱DVH点稳定绑定的公开概率模型。 | 当前处理：主表保留 RTOG 0418 V45Gy <35% 与 Tsuchida 2019 的总体 late GU anchor；不拆成亚终点DVH模型。 | 说明：可写进SOP的，是协议+总体风险锚点，不是 validated bladder sub-endpoint model。
+- Peritoneal cavity / bowel bag | 缺口：现有研究多报告中位随访总体事件率或ROC阈值，不按固定2/3/5年KM给出。 | 当前处理：主表以协议硬约束与优化阈值并列，2/3/5年风险列统一标NR。 | 说明：结构定义必须先于阈值应用。
+- Small bowel / large bowel loops | 缺口：现有研究能给 severe late bowel toxicity threshold，但多为中位随访总体结局，不是固定2/3/5年累计概率。 | 当前处理：主表保留终点依赖阈值，2/3/5年风险列统一标NR，并在备注列写中位随访总体结果。 | 说明：SB/LB loops 阈值不能替代 PC / bowel bag 阈值。
+- Pelvic bone marrow | 缺口：骨髓毒性主要发生于治疗期，不宜强行换算成2/3/5年累计风险。 | 当前处理：主表将2/3/5年列标为NA，并明确为治疗期急性终点。 | 说明：不建议把急性HT表述成长期累计发生率。
+
+## 八、结构与终点定义
 1. PC / bowel bag：腹膜腔潜在肠内容空间勾画，不等同于逐袢小肠。
 2. SB/LB loops：小肠袢与大肠袢分开勾画，可使用 V15 SB / V15 LB 这类体积阈值。
-3. specific toxicity risk：指单一明确终点风险，例如 late bowel toxicity、late GU toxicity、rectal bleeding、hematologic toxicity。
-4. supportive reference：非纯术后 IMRT/VMAT 的参考剂量反应数据，仅作趋势与定义补强。
-5. Rectum 最终主写法采用协议主锚点，不把支持性文献中的直肠概率误写成 PORT 已验证结果。
+3. NR：文献未按固定2/3/5年累计发生率报告。
+4. NA：终点本质上不是2/3/5年累计风险，例如治疗期血液学毒性。
+5. supportive reference：非纯术后 IMRT/VMAT 的参考剂量反应数据，仅作趋势与定义补强。
 
-## 七、Bowel 结构分层说明
+## 九、Bowel 结构分层说明
 Bowel 现按两套结构体系呈现： (1) peritoneal cavity / bowel bag 体系，以 RTOG 0418 的 PC V40Gy <30% 为协议硬约束， 并以 Chopra 2015 的 PC V30<900 cc、PC V40<750 cc 作为优化层； (2) SB/LB loops 体系，以 Chopra 2014 的 V15 SB<275 cc、V15 LB<250 cc 作为 severe late bowel toxicity 的终点依赖阈值。 Chen 2014 仅用于补充 small bowel loops 的慢性 G1-2 GI 风险，不替代 severe late bowel injury 阈值。
 
-## 八、Bladder / Rectum 症状定义与 CTCAE 细化
+## 十、Bladder / Rectum 症状定义与 CTCAE 细化
 - Rectum | Proctitis | G1: 直肠不适，无需干预。 | G2: 症状存在但不影响日常生活，需要药物或局部处理。 | G3: 影响日常生活，或出现大便失禁，或需要操作性干预。 | G4: 穿孔、坏死或其他危及生命后果。
   适用说明：用于放射性直肠炎/直肠刺激症状记录。；参考：CTCAE v3.0
 - Rectum | Hemorrhage, GI - Rectum | G1: 轻微出血，无需干预。 | G2: 有症状出血，需要药物处理或小范围止血操作。 | G3: 需要输血，或需要介入、内镜或手术止血。 | G4: 危及生命，需要紧急重大干预。
@@ -53,58 +86,15 @@ Bowel 现按两套结构体系呈现： (1) peritoneal cavity / bowel bag 体系
 - Bladder | Urinary incontinence | G1: 偶发性漏尿，不需尿垫。 | G2: 自发性尿失禁，需要尿垫。 | G3: 影响日常生活，或需要积极干预。 | G4: 需要手术干预。
   适用说明：用于放疗后尿控功能受损记录。；参考：CTCAE v3.0
 
-## 九、Rectum 条目最终写法说明
+## 十一、Rectum 条目最终写法说明
 Rectum 当前公开术后 PORT 直肠特异性剂量-概率证据不足， 因此主表仅保留 RTOG 0418 的 V30Gy <60% 作为协议主锚点。 支持性文献用于说明剂量反应方向：Zhou 2016 提示 D2cc EQD2 73.5 Gy 对应约 10% 的 >=G3 晚期直肠副反应概率； Ujaimi 2017 报告较高 Rectum V55Gy 与约 3 年 >=G2 晚期直肠毒性相关； Chun 2004 提供 G2-3 直肠出血约 8.5% 的症状级参考。 这些数字不应写成术后 IMRT/VMAT 已验证的直接概率。
 
-## 十、各器官主表
-### Peritoneal cavity / bowel bag
-- V40Gy <30% | Protocol planning limit | N/A | Planning phase | Protocol constraint; NR as fixed 2/3/5-year event probability | protocol_constraint | RTOG 0418 Protocol
-  说明：RTOG 0418 protocol constraint for postoperative pelvic IMRT planning compliance；备注：Use only when structure is peritoneal cavity / bowel bag; do not interchange with small bowel loops
-- PC V30 / V40 <900 cc / <750 cc | Late bowel toxicity and acute GI toxicity signal | >=G2 and >=G3 late bowel toxicity | Median follow-up 26 months | Late bowel toxicity grades I/II/III/IV/V: 35.9%/45.6%/11.7%/4.8%/1.9%; PC V30>=900 cc predicted acute >=G2; PC V40>=750 cc associated with late toxicity | direct_postop | Chopra 2015
-  说明：Comparative contouring study using actual event data and logistic threshold plots in postoperative cervical chemoradiation；备注：Use as optimization thresholds only in PC contouring workflows; fixed 2/3/5-year KM values were not reported
-- Bowel bag V45Gy <195 cc | Acute GI toxicity association | Mostly G1-2 | Acute phase | Association reported; acute G3 uncommon | supportive_reference | QUANTEC 2010 + Jadon 2019 + Yoder 2026
-  说明：Historical bowel bag threshold from QUANTEC-era literature and later reviews；备注：Cannot be mixed with small bowel loops V15 constraints
-
-### Small bowel / large bowel loops
-- V15Gy SB / V15Gy LB <275 cc / <250 cc | Late bowel toxicity | >=G3 | Median follow-up 18 months | >=G2 30.9%; >=G3 12.6%; restricting V15 SB and V15 LB below thresholds can reduce late >=G3 toxicity to <5% | direct_postop | Chopra 2014
-  说明：Prospective postoperative cervical radiation study with CTCAE v3.0 bowel toxicity scoring；备注：Applies only to loop-based contouring. PubMed abstract provides the strongest usable summary threshold.
-
-### Small bowel loops
-- Dmax / V40 ratio <=55.86 Gy / <28% | Chronic GI complications | G1-2 | Median follow-up 16 months | G1 26%; G2 7%; G3 0% | direct_postop | Chen 2014
-  说明：Postoperative IMRT study linking small bowel loop maximum dose and V40 ratio with chronic grade 1-2 GI complications；备注：Useful for chronic low-grade GI risk discussion; not a severe late bowel injury threshold
-
-### Rectum
-- V30Gy <60% | Late rectal toxicity control anchor | Protocol anchor | Planning phase | Primary planning anchor; direct postoperative rectum-specific dose-probability remains limited | protocol_constraint | RTOG 0418 Protocol
-  说明：RTOG 0418 protocol constraint used as the main postoperative planning anchor for rectal protection；备注：Use as the final Rectum main entry in SOP. Public postoperative IMRT literature does not provide a stable rectum-specific 2-5 year dose-probability anchor.
-- D2cc EQD2 >=73.5 Gy | Late severe rectal side effect | >=G3 | Model probability | About 10% probability | supportive_reference | Zhou 2016
-  说明：Late severe rectal side effect probability from CT-based cervical brachytherapy dose-response model；备注：Supportive rectal dose-response only; not a postoperative IMRT direct estimate
-- Rectum V55Gy Higher volume associated with risk | Late rectal toxicity | >=G2 | 3 years | About 29% cumulative incidence | supportive_reference | Ujaimi 2017
-  说明：Intermediate rectal dose-volume parameter associated with Grade 2 or higher late rectal toxicity；备注：Supportive evidence for dose-response direction, not a PORT-only anchor
-- Dose metric not specified Not applicable | Rectal bleeding | G2-3 | Late phase | About 8.5% | supportive_reference | Chun 2004
-  说明：Symptom-specific rectal bleeding rate after pelvic irradiation, useful for intervention-threshold context；备注：Use for symptom interpretation only; not a postoperative IMRT planning threshold
-
-### Bladder
-- V45Gy <35% | Late GU toxicity | >=G2 | Median follow-up about 50 months | >=G2 0% | direct_postop | RTOG 0418 Protocol + Tsuchida 2019
-  说明：Late GU events in postoperative cervical IMRT cohort; symptom-level composition was not reported as a stable dose-response model；备注：Protocol limit plus postoperative late GU anchor can be cited together. Symptom details should be interpreted through CTCAE terms rather than as validated V45-specific sub-event probabilities.
-
-### Femoral heads
-- V30Gy <=15% | Plan compliance | N/A | Planning phase | Protocol constraint; clinical event rate not quantified in this project | protocol_constraint | RTOG 0418 Protocol
-  说明：Dose-volume planning safeguard；备注：Used as planning safeguard rather than toxicity-probability endpoint
-
-### Pelvic bone marrow
-- V40 / median dose V40<=37% or median dose<=34.2 Gy | Hematologic toxicity | >=G2 | During treatment | 75% when V40>37% vs 40% when V40<=37% | direct_postop | Klopp 2013 HT
-  说明：Composite hematologic toxicity under CTCAE v3.0 in postoperative chemoradiation setting；备注：Should be elevated in priority when concurrent weekly cisplatin is planned
-
-### General acute patient-reported toxicity
-- Dose metric not used Not applicable | Patient-reported acute toxicity | Patient-reported | During treatment | Use as contextual support rather than dose-specific threshold | direct_postop | RTOG 1203
-  说明：RTOG 1203 supports lower patient-reported toxicity burden with IMRT approach；备注：Not used as a dose-constraint anchor in this SOP main table
-
-## 十一、附录：specific vs pooled toxicity risk 定义
+## 十二、附录：specific vs pooled toxicity risk 定义
 1. 本项目当前主表以单一终点 specific toxicity risk 为主。
 2. 若未来引入 pooled/composite endpoint，必须单列定义，不能用单项终点相加替代。
 3. supportive rectum dose-response 证据用于补强剂量反应方向，不替代术后 IMRT/VMAT 主证据。
 
-## 十二、参考文献
+## 十三、参考文献
 1. Radiation Therapy Oncology Group (RTOG). RTOG 0418: A Phase II Study of IMRT to the Pelvis +/- Chemotherapy for Post-operative Patients with either Endometrial or Cervical Carcinoma. Protocol. Version date May 15, 2007.
 2. Klopp AH, Moughan J, Portelance L, et al. Hematologic toxicity in RTOG 0418: a phase 2 study of postoperative IMRT for gynecologic cancer. Int J Radiat Oncol Biol Phys. 2013. PMID:23582248.
 3. Klopp AH, Yeung AR, Deshmukh S, et al. Patient-Reported Toxicity During Pelvic Intensity-Modulated Radiation Therapy: NRG Oncology-RTOG 1203. J Clin Oncol. 2018.

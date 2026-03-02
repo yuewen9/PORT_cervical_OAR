@@ -2,7 +2,7 @@
 
 宫颈癌术后盆腔放疗 OAR 科室规范项目。
 
-当前版本：`0.0.3`
+当前版本：`0.0.4`
 
 ## 项目目标
 - 建立术后盆腔 IMRT/VMAT 场景的 OAR SOP 工作底稿
@@ -23,6 +23,10 @@
 - `protocol_constraint`: RTOG/方案中的计划学锚点
 - `supportive_reference`: 非纯术后 IMRT/VMAT 的补强证据，仅用于趋势、定义和附录
 
+## 当前新增输出
+- `终极表格`: 固定 `2/3/5年` 风险列只在文献明示时填写
+- `证据缺口`: 单独列出 `Rectum/Bladder/Bowel/BM` 当前不能直接写成固定年限概率的原因
+
 ## Bowel 当前处理原则
 - `PC / bowel bag` 与 `SB/LB loops` 分开写，阈值不互换
 - `PC / bowel bag`：
@@ -38,11 +42,6 @@
 - 当前公开文献缺少稳定的术后 PORT 直肠特异性 `2-5 年` 剂量-概率锚点
 - `Zhou 2016`、`Ujaimi 2017`、`Chun 2004` 仅作为支持性直肠 dose-response / symptom 参考
 - 这些支持性数字不直接写成术后 IMRT/VMAT 已验证概率
-
-## Bladder / Rectum 症状定义
-项目已补入按 `CTCAE v3.0` 细化的症状条目，当前包括：
-- Rectum: `Proctitis`, `Hemorrhage, GI - Rectum`
-- Bladder: `Cystitis`, `Hemorrhage, GU - Bladder`, `Urinary incontinence`
 
 ## 输出文件
 - `output/tables/PORT_Clinical_Standard_Tables.xlsx`
