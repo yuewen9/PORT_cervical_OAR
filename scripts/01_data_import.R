@@ -7,7 +7,7 @@ suppressPackageStartupMessages({
 })
 
 project_name <- "PORT_cervical_OAR"
-project_version <- "0.0.2"
+project_version <- "0.0.3"
 
 dose_unit_note <- "Pelvic PORT IMRT/VMAT context; conventionally 45-50.4 Gy in 1.8 Gy fractions unless otherwise stated"
 
@@ -17,12 +17,12 @@ build_literature <- function() {
   tibble(
     organ_group = c(
       "General", "Bone marrow", "General acute toxicity", "Postoperative cervix",
-      "Small bowel", "Bowel review", "Small bowel", "Bowel dose-response",
+      "Bowel", "Bowel", "Bowel", "Bowel", "Bowel", "Bowel",
       "Rectum", "Rectum", "Rectum", "Rectum", "Toxicity grading"
     ),
     short_name = c(
       "RTOG 0418 Protocol", "Klopp 2013 HT", "RTOG 1203", "Tsuchida 2019",
-      "QUANTEC 2010", "Jadon 2019", "Stanic 2013", "Yoder 2026",
+      "QUANTEC 2010", "Jadon 2019", "Chopra 2014", "Chopra 2015", "Chen 2014", "Yoder 2026",
       "Zhou 2016", "Chun 2004", "Ujaimi 2017", "Mazeron 2016", "CTCAE v3.0"
     ),
     citation = c(
@@ -32,7 +32,9 @@ build_literature <- function() {
       "Tsuchida K, Murakami N, Kato T, et al. Postoperative pelvic intensity-modulated radiation therapy reduced the incidence of late gastrointestinal complications for uterine cervical cancer patients. J Radiat Res. 2019;60(5):650-657. PMID:31251358.",
       "Kavanagh BD, Pan CC, Dawson LA, et al. Radiation Dose-Volume Effects in the Stomach and Small Bowel. Int J Radiat Oncol Biol Phys. 2010.",
       "Jadon R, Higgins E, Hanna L, et al. A systematic review of dose-volume predictors and constraints for late bowel toxicity following pelvic radiotherapy. Radiat Oncol. 2019;14:57.",
-      "Stanic S, Mayadev J, Tinkle C, et al. Tolerance of the Small Bowel to Therapeutic Irradiation. Int J Gynecol Cancer. 2013.",
+      "Chopra S, Dora T, Chinnachamy AN, et al. Predictors of grade 3 or higher late bowel toxicity in patients undergoing pelvic radiation for cervical cancer: results from a prospective study. Int J Radiat Oncol Biol Phys. 2014;88(3):630-635. PMID:24521678.",
+      "Chopra S, Dora T, Chinnachamy AN, et al. Predictors of late bowel toxicity using three different methods of contouring in patients undergoing post-operative radiation for cervical cancer. Br J Radiol. 2015;88(1057):20150054. PMCID:PMC4743445.",
+      "Chen Z, Zhu L, Zhang Y, et al. Dose-volume histogram predictors of chronic gastrointestinal complications after radical hysterectomy and postoperative intensity modulated radiotherapy for early-stage cervical cancer. Radiat Oncol. 2014;9:284. PMCID:PMC4226909.",
       "Yoder A, et al. The impact of radiation dose to bowel on the risk of developing acute GI toxicity. Advances in Radiation Oncology. 2026.",
       "Zhou YC, Zhao LN, Wang N, et al. Late rectal toxicity determined by dose-volume parameters in CT-based brachytherapy for locally advanced cervical cancer. Cancer Med. 2016;5(3):434-441. PMID:26806114.",
       "Chun M. Rectal bleeding and its management after irradiation for pelvic malignancies. J Korean Soc Ther Radiol Oncol. 2004;22(4):217-221. PMID:14697426.",
@@ -46,8 +48,11 @@ build_literature <- function() {
 build_oar_evidence <- function() {
   tribble(
     ~organ, ~structure_definition, ~evidence_tier, ~constraint_level, ~dose_metric, ~dose_limit, ~endpoint, ~grade_scope, ~timepoint, ~risk_text, ~definition, ~evidence_use, ~notes, ~reference_short,
-    "Small bowel / bowel bag", "Peritoneal cavity / bowel bag contour per RTOG 0418 rather than individual loops", "direct_postop", "Hard", "V40Gy", "<30%", "Late GI toxicity / obstruction", ">=G2 and G3", "Median follow-up about 50 months", ">=G2 7.5%; G3 0%", "Late GI obstruction / ileus focused CTCAE outcome in postoperative cervical IMRT cohort", "SOP main", "Use only when structure is bowel bag or peritoneal cavity; do not interchange with small bowel loops", "RTOG 0418 Protocol + Tsuchida 2019",
-    "Small bowel / bowel bag", "Bowel bag / peritoneal cavity", "supportive_reference", "Supportive", "Bowel bag V45Gy", "<195 cc", "Acute GI toxicity association", "Mostly G1-2", "Acute phase", "Association reported; acute G3 uncommon", "Historical bowel bag threshold from QUANTEC-era literature and later reviews", "Appendix / method note", "Cannot be mixed with small bowel loops V15 constraints", "QUANTEC 2010 + Jadon 2019 + Yoder 2026",
+    "Peritoneal cavity / bowel bag", "Peritoneal cavity / bowel bag contour per RTOG 0418 rather than individual loops", "protocol_constraint", "Hard", "V40Gy", "<30%", "Protocol planning limit", "N/A", "Planning phase", "Protocol constraint; NR as fixed 2/3/5-year event probability", "RTOG 0418 protocol constraint for postoperative pelvic IMRT planning compliance", "SOP main", "Use only when structure is peritoneal cavity / bowel bag; do not interchange with small bowel loops", "RTOG 0418 Protocol",
+    "Peritoneal cavity / bowel bag", "Peritoneal cavity (PC) contour in postoperative cervical radiation", "direct_postop", "Planning aim", "PC V30 / V40", "<900 cc / <750 cc", "Late bowel toxicity and acute GI toxicity signal", ">=G2 and >=G3 late bowel toxicity", "Median follow-up 26 months", "Late bowel toxicity grades I/II/III/IV/V: 35.9%/45.6%/11.7%/4.8%/1.9%; PC V30>=900 cc predicted acute >=G2; PC V40>=750 cc associated with late toxicity", "Comparative contouring study using actual event data and logistic threshold plots in postoperative cervical chemoradiation", "SOP main", "Use as optimization thresholds only in PC contouring workflows; fixed 2/3/5-year KM values were not reported", "Chopra 2015",
+    "Small bowel / large bowel loops", "Separate small bowel and large bowel loops contoured 2 cm above target volume", "direct_postop", "Preferred", "V15Gy SB / V15Gy LB", "<275 cc / <250 cc", "Late bowel toxicity", ">=G3", "Median follow-up 18 months", ">=G2 30.9%; >=G3 12.6%; restricting V15 SB and V15 LB below thresholds can reduce late >=G3 toxicity to <5%", "Prospective postoperative cervical radiation study with CTCAE v3.0 bowel toxicity scoring", "SOP main", "Applies only to loop-based contouring. PubMed abstract provides the strongest usable summary threshold.", "Chopra 2014",
+    "Small bowel loops", "Small bowel loops contoured slice-by-slice; rectum, bladder and large bowel excluded", "direct_postop", "Evidence note", "Dmax / V40 ratio", "<=55.86 Gy / <28%", "Chronic GI complications", "G1-2", "Median follow-up 16 months", "G1 26%; G2 7%; G3 0%", "Postoperative IMRT study linking small bowel loop maximum dose and V40 ratio with chronic grade 1-2 GI complications", "Appendix / method note", "Useful for chronic low-grade GI risk discussion; not a severe late bowel injury threshold", "Chen 2014",
+    "Peritoneal cavity / bowel bag", "Bowel bag / peritoneal cavity", "supportive_reference", "Supportive", "Bowel bag V45Gy", "<195 cc", "Acute GI toxicity association", "Mostly G1-2", "Acute phase", "Association reported; acute G3 uncommon", "Historical bowel bag threshold from QUANTEC-era literature and later reviews", "Appendix / method note", "Cannot be mixed with small bowel loops V15 constraints", "QUANTEC 2010 + Jadon 2019 + Yoder 2026",
     "Rectum", "Whole rectum contoured per postoperative pelvic IMRT protocol", "protocol_constraint", "Hard", "V30Gy", "<60%", "Late rectal toxicity control anchor", "Protocol anchor", "Planning phase", "Primary planning anchor; direct postoperative rectum-specific dose-probability remains limited", "RTOG 0418 protocol constraint used as the main postoperative planning anchor for rectal protection", "SOP main", "Use as the final Rectum main entry in SOP. Public postoperative IMRT literature does not provide a stable rectum-specific 2-5 year dose-probability anchor.", "RTOG 0418 Protocol",
     "Rectum", "Reference rectal dose-response evidence, not limited to postoperative IMRT", "supportive_reference", "Supportive", "D2cc EQD2", ">=73.5 Gy", "Late severe rectal side effect", ">=G3", "Model probability", "About 10% probability", "Late severe rectal side effect probability from CT-based cervical brachytherapy dose-response model", "Appendix / reference note", "Supportive rectal dose-response only; not a postoperative IMRT direct estimate", "Zhou 2016",
     "Rectum", "Reference rectal dose-response evidence, mixed gynecologic brachytherapy setting", "supportive_reference", "Supportive", "Rectum V55Gy", "Higher volume associated with risk", "Late rectal toxicity", ">=G2", "3 years", "About 29% cumulative incidence", "Intermediate rectal dose-volume parameter associated with Grade 2 or higher late rectal toxicity", "Appendix / reference note", "Supportive evidence for dose-response direction, not a PORT-only anchor", "Ujaimi 2017",

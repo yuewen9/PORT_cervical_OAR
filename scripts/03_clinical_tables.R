@@ -30,7 +30,8 @@ make_summary_sheet <- function(evidence) {
 make_term_sheet <- function() {
   tibble(
     术语 = c(
-      "Bowel bag / peritoneal cavity",
+      "Peritoneal cavity / bowel bag",
+      "Small bowel / large bowel loops",
       "Small bowel loops",
       "direct_postop",
       "supportive_reference",
@@ -40,7 +41,8 @@ make_term_sheet <- function() {
     ),
     说明 = c(
       "腹膜腔潜在肠内容空间勾画法，常用于术后盆腔 IMRT/VMAT 协议；与逐袢小肠口径不同。",
-      "逐袢小肠勾画法，常见于某些历史小肠 DVH 阈值；不能与 bowel bag 阈值直接互换。",
+      "小肠袢与大肠袢分开勾画的 loops 体系，可使用 V15 SB / V15 LB 这类体积阈值。",
+      "仅小肠逐袢勾画体系，适用于低级别慢性 GI 风险讨论；不能直接替代 PC/bowel bag 阈值。",
       "术后宫颈癌盆腔放疗场景中的直接证据，可进入 SOP 主表。",
       "非纯术后 IMRT/VMAT 的支持性剂量-毒性参考，只能作为附录或讨论补强。",
       "方案或协议中的计划学限制，优先用于合规与计划审核，不必等同于已验证的临床风险概率。",
@@ -65,10 +67,10 @@ make_specific_vs_pooled_sheet <- function() {
   tibble(
     类别 = c("Specific toxicity risk", "Pooled / composite risk", "本项目处理原则", "参考文献"),
     内容 = c(
-      "指单一明确终点风险，例如 rectal bleeding、late GU toxicity、GI obstruction、hematologic toxicity。",
+      "指单一明确终点风险，例如 late bowel toxicity、late GU toxicity、rectal bleeding、hematologic toxicity。",
       "若未来引入 pooled/composite endpoint，需单独标注，不能用单项终点简单相加替代。当前 PORT 主表以单一终点风险为主。",
-      "本项目对术后盆腔放疗 OAR 以结构定义清楚、时间点清楚、终点清楚的单项风险优先；对支持性 rectum dose-response 证据单列为 reference evidence。",
-      "RTOG 0418; Klopp 2013; Tsuchida 2019; Zhou 2016; Ujaimi 2017; CTCAE v3.0."
+      "本项目对术后盆腔放疗 OAR 以结构定义清楚、时间点清楚、终点清楚的单项风险优先；Bowel 按 PC 与 loops 两套结构单独呈现；Rectum supportive dose-response 单列为 reference evidence。",
+      "RTOG 0418; Klopp 2013; Tsuchida 2019; Chopra 2014; Chopra 2015; Chen 2014; CTCAE v3.0."
     )
   )
 }
@@ -77,14 +79,14 @@ make_review_template_sheet <- function() {
   tibble(
     字段 = c(
       "病例编号", "计划日期", "主治医师", "物理师", "技术员/执行人",
-      "处方", "是否同步顺铂", "Bowel bag结构口径", "Rectum结构口径", "Bladder V45", "Rectum V30",
-      "Bowel bag V40", "Femoral head V30", "Pelvic BM V40", "Pelvic BM中位剂量",
+      "处方", "是否同步顺铂", "Bowel结构体系", "PC V40", "PC V30", "SB V15", "LB V15", "Rectum V30", "Bladder V45",
+      "Femoral head V30", "Pelvic BM V40", "Pelvic BM中位剂量",
       "未满足项", "取舍依据", "替代控制措施", "审核结论", "复核人"
     ),
     填写说明 = c(
       "唯一识别码", "YYYY-MM-DD", "签名/姓名", "签名/姓名", "签名/姓名",
-      "45-50.4 Gy / 1.8 Gy or actual regimen", "是/否", "bowel bag / peritoneal cavity or loops", "按协议说明", "记录百分比", "记录百分比",
-      "记录百分比", "记录百分比", "记录百分比", "记录Gy",
+      "45-50.4 Gy / 1.8 Gy or actual regimen", "是/否", "PC/bowel bag or SB/LB loops", "记录百分比或cc", "记录cc", "记录cc", "记录cc", "记录百分比", "记录百分比",
+      "记录百分比", "记录百分比", "记录Gy",
       "列出超限指标", "说明肿瘤控制与 OAR 风险权衡", "如摆位优化、重计划、加强随访", "通过/附条件通过/退回优化", "签名/姓名"
     )
   )
@@ -162,6 +164,14 @@ rectum_supportive_note <- paste(
   "这些数字不应写成术后 IMRT/VMAT 已验证的直接概率。"
 )
 
+bowel_split_note <- paste(
+  "Bowel 现按两套结构体系呈现：",
+  "(1) peritoneal cavity / bowel bag 体系，以 RTOG 0418 的 PC V40Gy <30% 为协议硬约束，",
+  "并以 Chopra 2015 的 PC V30<900 cc、PC V40<750 cc 作为优化层；",
+  "(2) SB/LB loops 体系，以 Chopra 2014 的 V15 SB<275 cc、V15 LB<250 cc 作为 severe late bowel toxicity 的终点依赖阈值。",
+  "Chen 2014 仅用于补充 small bowel loops 的慢性 G1-2 GI 风险，不替代 severe late bowel injury 阈值。"
+)
+
 create_port_markdown <- function(output_dir = here::here("output", "tables")) {
   fs::dir_create(output_dir, recurse = TRUE)
   data <- load_port_data()
@@ -180,8 +190,8 @@ create_port_markdown <- function(output_dir = here::here("output", "tables")) {
     "",
     "## 三、核心原则",
     "1. 主表优先采用术后宫颈癌直接证据与协议限制。",
-    "2. supportive reference 仅作补强，不直接等同于术后 IMRT/VMAT 主概率。",
-    "3. bowel bag / peritoneal cavity 与 small bowel loops 属不同勾画口径，不可互换。",
+    "2. Bowel 必须按结构体系分开写：PC / bowel bag 与 SB/LB loops 不可互换。",
+    "3. supportive reference 仅作补强，不直接等同于术后 IMRT/VMAT 主概率。",
     "4. Rectum 当前公开的术后特异性事件概率不足，因此将 protocol constraint 与 supportive dose-response 分开呈现。",
     "",
     "## 四、主约束摘要"
@@ -194,19 +204,24 @@ create_port_markdown <- function(output_dir = here::here("output", "tables")) {
     lines,
     "",
     "## 五、建议写入 SOP 的条款草案",
-    "1. 小肠/肠袋：若采用 bowel bag / peritoneal cavity 口径，优先满足 V40Gy <30%。",
-    "2. 膀胱：优先满足 V45Gy <35%；晚期 GU >=G2 的术后锚点可引用 Tsuchida 2019，但不拆解成已验证的 V45-specific 亚终点概率。",
-    "3. 直肠：统一按 RTOG 0418 的 V30Gy <60% 作为主条目写入；支持性直肠剂量反应概率仅保留在附录或方法学讨论中。",
-    "4. 股骨头：V30Gy <=15% 作为计划学硬约束。",
-    "5. 骨髓：若同步顺铂，建议将 BM V40<=37% 或 BM 中位剂量 <=34.2 Gy 作为关键优化目标。",
+    "1. 若采用 PC / bowel bag 口径，优先满足 RTOG 0418 的 V40Gy <30%；可进一步以 PC V30<900 cc、PC V40<750 cc 作为优化阈值。",
+    "2. 若采用 SB/LB loops 口径，可将 V15 SB<275 cc 与 V15 LB<250 cc 作为 severe late bowel toxicity 的 preferred threshold。",
+    "3. 膀胱：优先满足 V45Gy <35%；晚期 GU >=G2 的术后锚点可引用 Tsuchida 2019，但不拆解成已验证的 V45-specific 亚终点概率。",
+    "4. 直肠：统一按 RTOG 0418 的 V30Gy <60% 作为主条目写入；支持性直肠剂量反应概率仅保留在附录或方法学讨论中。",
+    "5. 股骨头：V30Gy <=15% 作为计划学硬约束。",
+    "6. 骨髓：若同步顺铂，建议将 BM V40<=37% 或 BM 中位剂量 <=34.2 Gy 作为关键优化目标。",
     "",
     "## 六、结构与终点定义",
-    "1. bowel bag / peritoneal cavity：腹膜腔潜在肠内容空间勾画，不等同于逐袢小肠。",
-    "2. specific toxicity risk：指单一明确终点风险，例如 late GI obstruction、late GU toxicity、rectal bleeding、hematologic toxicity。",
-    "3. supportive reference：非纯术后 IMRT/VMAT 的参考剂量反应数据，仅作趋势与定义补强。",
-    "4. Rectum 最终主写法采用协议主锚点，不把支持性文献中的直肠概率误写成 PORT 已验证结果。",
+    "1. PC / bowel bag：腹膜腔潜在肠内容空间勾画，不等同于逐袢小肠。",
+    "2. SB/LB loops：小肠袢与大肠袢分开勾画，可使用 V15 SB / V15 LB 这类体积阈值。",
+    "3. specific toxicity risk：指单一明确终点风险，例如 late bowel toxicity、late GU toxicity、rectal bleeding、hematologic toxicity。",
+    "4. supportive reference：非纯术后 IMRT/VMAT 的参考剂量反应数据，仅作趋势与定义补强。",
+    "5. Rectum 最终主写法采用协议主锚点，不把支持性文献中的直肠概率误写成 PORT 已验证结果。",
     "",
-    "## 七、Bladder / Rectum 症状定义与 CTCAE 细化"
+    "## 七、Bowel 结构分层说明",
+    bowel_split_note,
+    "",
+    "## 八、Bladder / Rectum 症状定义与 CTCAE 细化"
   )
   for (i in seq_len(nrow(symptom_df))) {
     row <- symptom_df[i, ]
@@ -222,10 +237,10 @@ create_port_markdown <- function(output_dir = here::here("output", "tables")) {
   lines <- c(
     lines,
     "",
-    "## 八、Rectum 条目最终写法说明",
+    "## 九、Rectum 条目最终写法说明",
     rectum_supportive_note,
     "",
-    "## 九、各器官主表"
+    "## 十、各器官主表"
   )
   for (organ_name in unique(data$oar_evidence$organ)) {
     organ_df <- data$oar_evidence %>% filter(organ == organ_name)
@@ -247,12 +262,12 @@ create_port_markdown <- function(output_dir = here::here("output", "tables")) {
   }
   lines <- c(
     lines,
-    "## 十、附录：specific vs pooled toxicity risk 定义",
+    "## 十一、附录：specific vs pooled toxicity risk 定义",
     "1. 本项目当前主表以单一终点 specific toxicity risk 为主。",
     "2. 若未来引入 pooled/composite endpoint，必须单列定义，不能用单项终点相加替代。",
     "3. supportive rectum dose-response 证据用于补强剂量反应方向，不替代术后 IMRT/VMAT 主证据。",
     "",
-    "## 十一、参考文献"
+    "## 十二、参考文献"
   )
   for (i in seq_len(nrow(data$literature))) {
     lines <- c(lines, paste0(i, ". ", data$literature$citation[i]))
@@ -281,10 +296,11 @@ create_port_markdown_simplified <- function(output_dir = here::here("output", "t
     lines,
     "",
     "## 二、审核要点",
-    "1. 先确认 bowel bag / peritoneal cavity 与 small bowel loops 的勾画口径。",
-    "2. 同步顺铂时，骨髓优化优先级显著提高。",
-    "3. Rectum 主条目统一写作 V30Gy <60% 的协议主锚点；supportive 直肠概率不直接替代术后 IMRT 主风险。",
-    "4. Bladder/Rectum 症状记录建议按 CTCAE 术语拆分记录。",
+    "1. 先确认采用 PC/bowel bag 还是 SB/LB loops 的肠道结构体系。",
+    "2. PC 体系优先看 V40<30% 与 PC V30/V40 体积阈值；loops 体系优先看 V15 SB / V15 LB。",
+    "3. 同步顺铂时，骨髓优化优先级显著提高。",
+    "4. Rectum 主条目统一写作 V30Gy <60% 的协议主锚点；supportive 直肠概率不直接替代术后 IMRT 主风险。",
+    "5. Bladder/Rectum 症状记录建议按 CTCAE 术语拆分记录。",
     "",
     "## 三、附注",
     "1. specific toxicity risk 指单一终点风险。",
@@ -344,20 +360,22 @@ create_port_word <- function(output_dir = here::here("output", "tables")) {
     ),
     "二、核心原则" = c(
       "1. 主表优先采用术后宫颈癌直接证据与协议限制。",
-      "2. supportive reference 仅作补强，不直接等同于术后 IMRT/VMAT 主概率。",
-      "3. bowel bag / peritoneal cavity 与 small bowel loops 口径不得互换。",
+      "2. Bowel 必须按 PC / bowel bag 与 SB/LB loops 两套结构体系分开写。",
+      "3. supportive reference 仅作补强，不直接等同于术后 IMRT/VMAT 主概率。",
       "4. Rectum 当前公开术后特异性事件概率不足，因此 protocol constraint 与 supportive dose-response 必须分开呈现。"
     ),
     "三、主约束摘要" = NULL,
     "四、条款草案" = c(
-      "1. 若采用 bowel bag / peritoneal cavity 口径，小肠 / 肠袋优先满足 V40Gy <30%。",
-      "2. 膀胱优先满足 V45Gy <35%；晚期 GU >=G2 的术后锚点可引用 Tsuchida 2019，但不拆解为已验证的 V45-specific 亚终点概率。",
-      "3. 直肠统一按 RTOG 0418 的 V30Gy <60% 写入主条目；supportive 直肠 dose-response 证据仅作附录参考。",
-      "4. 股骨头 V30Gy <=15%。",
-      "5. 同步顺铂时，建议将骨髓 V40<=37% 或中位剂量 <=34.2 Gy 作为关键优化目标。"
+      "1. 若采用 PC / bowel bag 口径，小肠 / 肠袋优先满足 V40Gy <30%，并可参考 PC V30<900 cc、PC V40<750 cc 进行优化。",
+      "2. 若采用 SB/LB loops 口径，可将 V15 SB<275 cc 与 V15 LB<250 cc 作为 severe late bowel toxicity 的 preferred threshold。",
+      "3. 膀胱优先满足 V45Gy <35%；晚期 GU >=G2 的术后锚点可引用 Tsuchida 2019，但不拆解为已验证的 V45-specific 亚终点概率。",
+      "4. 直肠统一按 RTOG 0418 的 V30Gy <60% 写入主条目；supportive 直肠 dose-response 证据仅作附录参考。",
+      "5. 股骨头 V30Gy <=15%。",
+      "6. 同步顺铂时，建议将骨髓 V40<=37% 或中位剂量 <=34.2 Gy 作为关键优化目标。"
     ),
-    "五、Rectum 条目最终写法说明" = c(rectum_supportive_note),
-    "六、附录：specific vs pooled 定义" = c(
+    "五、Bowel 结构分层说明" = c(bowel_split_note),
+    "六、Rectum 条目最终写法说明" = c(rectum_supportive_note),
+    "七、附录：specific vs pooled 定义" = c(
       "1. 本项目主表以单一终点 specific toxicity risk 为主。",
       "2. pooled/composite endpoint 若后续采用，需单列定义，不用单项终点相加替代。"
     )
@@ -370,11 +388,11 @@ create_port_word <- function(output_dir = here::here("output", "tables")) {
       for (line in blocks[[nm]]) doc <- officer$body_add_par(doc, line, style = "Normal")
     }
   }
-  doc <- officer$body_add_par(doc, "七、Bladder / Rectum 症状定义与 CTCAE 细化", style = "heading 2")
+  doc <- officer$body_add_par(doc, "八、Bladder / Rectum 症状定义与 CTCAE 细化", style = "heading 2")
   doc <- officer$body_add_table(doc, value = make_symptom_definition_sheet())
-  doc <- officer$body_add_par(doc, "八、OAR证据总表", style = "heading 2")
+  doc <- officer$body_add_par(doc, "九、OAR证据总表", style = "heading 2")
   doc <- officer$body_add_table(doc, value = make_authoritative_sheet(data$oar_evidence))
-  doc <- officer$body_add_par(doc, "九、参考文献", style = "heading 2")
+  doc <- officer$body_add_par(doc, "十、参考文献", style = "heading 2")
   doc <- officer$body_add_table(doc, value = data$literature)
   if (file.exists(tmp_out)) unlink(tmp_out)
   print(doc, target = tmp_out)
@@ -398,11 +416,12 @@ create_port_word_simplified <- function(output_dir = here::here("output", "table
   doc <- officer$body_add_table(doc, value = make_summary_sheet(data$oar_evidence))
   doc <- officer$body_add_par(doc, "二、审核要点", style = "heading 2")
   for (line in c(
-    "1. 先确认 bowel bag / peritoneal cavity 与 small bowel loops 的勾画口径。",
-    "2. 同步顺铂时优先优化骨髓。",
-    "3. Rectum 主条目统一写作 V30Gy <60% 的协议主锚点；supportive 直肠概率不能直接替代术后 IMRT 主风险。",
-    "4. Bladder/Rectum 症状记录建议按 CTCAE 术语拆分记录。",
-    "5. specific toxicity risk 与 future pooled/composite endpoint 需分开解释。"
+    "1. 先确认采用 PC/bowel bag 还是 SB/LB loops 的肠道结构体系。",
+    "2. PC 体系优先看 V40<30% 与 PC V30/V40 体积阈值；loops 体系优先看 V15 SB / V15 LB。",
+    "3. 同步顺铂时优先优化骨髓。",
+    "4. Rectum 主条目统一写作 V30Gy <60% 的协议主锚点；supportive 直肠概率不能直接替代术后 IMRT 主风险。",
+    "5. Bladder/Rectum 症状记录建议按 CTCAE 术语拆分记录。",
+    "6. specific toxicity risk 与 future pooled/composite endpoint 需分开解释。"
   )) doc <- officer$body_add_par(doc, line, style = "Normal")
   doc <- officer$body_add_par(doc, "三、Bladder / Rectum CTCAE 记录提示", style = "heading 2")
   doc <- officer$body_add_table(doc, value = make_symptom_definition_sheet())

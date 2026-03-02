@@ -14,7 +14,7 @@ source(here::here("scripts", "03_clinical_tables.R"))
 source(here::here("scripts", "99_utils.R"))
 
 cat("================================================================================\n")
-cat("PORT_cervical_OAR SOP pipeline v0.0.2\n")
+cat("PORT_cervical_OAR SOP pipeline v0.0.3\n")
 cat("================================================================================\n")
 cat("Start:", as.character(Sys.time()), "\n\n")
 

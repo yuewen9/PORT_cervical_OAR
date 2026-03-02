@@ -14,3 +14,7 @@
 - `Klopp_2013_HT_RTOG0418_fulltext.html`
 - `RTOG1203_2018_patient_reported_toxicity_fulltext.html`
 - `Zhou_2016_rectal_toxicity_fulltext.html`
+
+- `Chopra_2015_bowel_contouring_PORT_fulltext.html`
+- `Chen_2014_postop_IMRT_chronic_GI_fulltext.html`
+- `Chopra_2014_grade3_late_bowel_toxicity_PubMed24521678.html`
